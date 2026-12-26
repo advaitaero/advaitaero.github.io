@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>Projects | Advait.aero</title>
+  <meta name="description" content="Projects by Advait Maheendran in aerospace engineering, embedded systems, controls and computational research.">
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="style.css">
+  <script src="viewer.js" defer></script>
+</head>
+<body>
+  <header>
+    <a class="name" href="index.html">Advait.aero</a>
+    <nav>
+      <a href="index.html">Intro</a>
+      <a href="courses.html">Courses</a>
+      <a href="research.html">Research</a>
+      <a href="projects.html" aria-current="page">Projects</a>
+    </nav>
+  </header>
+
+  <main>
+    <section>
+      <h1>Projects</h1>
+      <p>Aerospace engineering, embedded systems, controls and computational research.</p>
+    </section>
+
+    <!-- Copy an <article> block, from <article> to </article>, to add a project. -->
+    <h2>Aircraft</h2>
+
+    <article id="66-inch">
+      <h3>66-Inch Foamboard RC Aircraft</h3>
+      <p class="quiet">Built and flight-tested</p>
+      <ul>
+        <li>Independently designed and manufactured a foamboard RC aircraft with 3D&#8209;printed bulkheads and modular propulsion mounts.</li>
+        <li>Experimented with pusher, puller and twin-motor configurations; iteratively improved rigidity, lift and flight stability.</li>
+      </ul>
+      <div class="media">
+        <figure>
+          <a href="images/66-inch-1.jpg"><img src="images/66-inch-1.jpg" width="1200" height="1600" loading="lazy" alt="White foamboard plane on a coffee table, nose to the right, with long wings covered in black and silver tape"></a>
+          <figcaption>Early prototype</figcaption>
+        </figure>
+        <figure>
+          <a href="images/66-inch-2.jpg"><img src="images/66-inch-2.jpg" width="1200" height="1600" loading="lazy" alt="The same plane from its other side, showing the motor on the nose and the wheels"></a>
+          <figcaption>The other side</figcaption>
+        </figure>
+        <figure>
+          <a href="videos/66-inch-day.mp4" title="Open with sound"><video autoplay muted loop playsinline loading="lazy" width="848" height="480" poster="videos/66-inch-day.jpg" aria-label="The 66-inch plane taking off from a parking lot and flying"><source src="videos/66-inch-day.mp4" media="(prefers-reduced-motion: no-preference)"></video></a>
+          <figcaption>Takeoff and flight, early prototype</figcaption>
+        </figure>
+      </div>
+    </article>
+
+    <article id="30-inch">
+      <h3>30-Inch RC Aircraft</h3>
+      <p class="quiet">In development</p>
+      <ul>
+        <li>Designed around a 1400 KV brushless motor and 3S LiPo battery; compared propeller configurations, wing sizing, drag and maximum velocity.</li>
+        <li>Performed sensitivity analysis using the takeoff-speed equation: for a specified lift coefficient and wing planform area, varied the minimum takeoff speed to determine the maximum allowable aircraft mass and weight.</li>
+        <li>Evaluated the trade-off between takeoff-speed requirements and aircraft weight, holding air density, lift coefficient and wing area constant and using lift&nbsp;=&nbsp;weight as the idealized limit.</li>
+      </ul>
+      <p class="equations">
+        <img src="images/equation-takeoff-speed.svg" width="116" height="64" style="height: 3.21em; vertical-align: -1.25em" data-latex="V = \sqrt{\frac{2W}{\rho S C_L}}" alt="V = √(2W / (ρSC_L))">
+        <img src="images/equation-max-weight.svg" width="162" height="43" style="height: 2.17em; vertical-align: -0.77em" data-latex="W_{\max} = \frac{1}{2}\,\rho S C_L V^2" alt="W_max = ½ρSC_LV²">
+        <img src="images/equation-max-mass.svg" width="122" height="48" style="height: 2.41em; vertical-align: -0.96em" data-latex="m_{\max} = \frac{W_{\max}}{g}" alt="m_max = W_max/g">
+      </p>
+      <div class="media">
+        <figure>
+          <a href="videos/30-inch-landing.mp4" title="Open with sound"><video autoplay muted loop playsinline loading="lazy" width="848" height="478" poster="videos/30-inch-landing.jpg" aria-label="The 30-inch plane launched by hand over a grass field, flying and landing"><source src="videos/30-inch-landing.mp4" media="(prefers-reduced-motion: no-preference)"></video></a>
+          <figcaption>Hand launch, flight and landing, early prototype</figcaption>
+        </figure>
+        <figure>
+          <a href="videos/30-inch-long-flight.mp4" title="Open with sound"><video autoplay muted loop playsinline loading="lazy" width="848" height="478" poster="videos/30-inch-long-flight.jpg" aria-label="The 30-inch plane launched by hand and flying high above a grass field"><source src="videos/30-inch-long-flight.mp4" media="(prefers-reduced-motion: no-preference)"></video></a>
+          <figcaption>A longer flight, early prototype</figcaption>
+        </figure>
+      </div>
+    </article>
+
+    <article id="airfoil-generator">
+      <h3>Flat-Top Airfoil Generator and CFD Solver</h3>
+      <p class="quiet">Built with AI (Claude)</p>
+      <ul>
+        <li>Python program that draws flat-top airfoils from chord, maximum thickness and its location, flat length and nose radius. The flat top keeps low pressure over a longer part of the airfoil, which increases lift.</li>
+        <li>Meshes each airfoil and predicts lift, drag and pitching moment over a range of angles of attack, using potential flow with a boundary-layer and stall model, the same type of method as XFOIL.</li>
+        <li>Used it to choose the chord length and thickness of the airfoil for the foam RC planes, and validated its lift and drag coefficients in ANSYS Fluent.</li>
+        <li>The airfoil I chose has a 7-inch chord, a maximum thickness of 0.88 inches (12.6% of the chord) and a flat top over 48% of the chord.</li>
+        <li>Used the lift coefficient in the takeoff equation to find the maximum weight for a set speed and wing area, or the minimum takeoff speed for a set weight and wing area.</li>
+        <li>I set the requirements and tested each version, and Claude wrote the code.</li>
+      </ul>
+      <div class="media">
+        <figure class="screenshot" style="--shape: 1.88">
+          <a href="images/airfoil-shape.webp"><img src="images/airfoil-shape.webp" width="1917" height="1017" loading="lazy" alt="Program window: sliders for chord, thickness, nose radius and flat-top length on the left, and the airfoil they draw on the right, with a rounded nose, a long flat top and a flat bottom"></a>
+          <figcaption>Airfoil shape</figcaption>
+        </figure>
+        <figure class="screenshot" style="--shape: 1.88">
+          <a href="images/airfoil-mesh.webp"><img src="images/airfoil-mesh.webp" width="1917" height="1016" loading="lazy" alt="Program window: the mesh close to the airfoil, with cells getting finer towards its surface, and the whole round mesh reaching 30 chords out"></a>
+          <figcaption>Mesh</figcaption>
+        </figure>
+      </div>
+      <div class="media">
+        <figure class="screenshot" style="--shape: 1.88">
+          <a href="images/airfoil-lift-drag.webp"><img src="images/airfoil-lift-drag.webp" width="1917" height="1020" loading="lazy" alt="Program window: charts of the lift, drag and pitching moment coefficients, the drag polar and the lift-to-drag ratio, for angles of attack from -6 to 18 degrees"></a>
+          <figcaption>Lift, drag and pitching moment</figcaption>
+        </figure>
+        <figure class="screenshot" style="--shape: 1.88">
+          <a href="images/airfoil-pressure.webp"><img src="images/airfoil-pressure.webp" width="1917" height="1017" loading="lazy" alt="Program window: a chart of the pressure along both surfaces, and the flow around the airfoil, with blue low pressure above the flat top and orange high pressure below"></a>
+          <figcaption>Surface pressure and flow at 4°</figcaption>
+        </figure>
+      </div>
+    </article>
+
+    <article>
+      <h3>Airfoil and Wing Design Analysis</h3>
+      <p class="quiet">Engineering analysis</p>
+      <ul>
+        <li>Compared NACA and custom foamboard airfoils, lift coefficients, drag and aerodynamic efficiency.</li>
+        <li>Studied wing incidence, airfoil thickness and leading-edge geometry; used XFLR5 for aerodynamic analysis.</li>
+      </ul>
+    </article>
+
+    <article>
+      <h3>Aircraft Motor Mount Structural Analysis</h3>
+      <p class="quiet">Simulated</p>
+      <ul>
+        <li>Calculated motor thrust and torque and simulated loading on motor mounts and firewall structures.</li>
+        <li>Analyzed stress, deformation and material properties across motor configurations using ANSYS.</li>
+      </ul>
+    </article>
+
+    <article>
+      <h3>Aircraft Motor Firewall Thermal Analysis</h3>
+      <p class="quiet">Simulated</p>
+      <ul>
+        <li>Investigated motor-to-ABS firewall heat transfer using steady-state and transient thermal analysis.</li>
+        <li>Performed mesh convergence studies and evaluated temperature distribution and thermal conductivity.</li>
+      </ul>
+    </article>
+
+    <h2>Instrumentation &amp; controls</h2>
+
+    <article>
+      <h3>IMU and Pitot-Static Sensor Fusion System</h3>
+      <p class="quiet">In development</p>
+      <ul>
+        <li>Estimate velocity by integrating IMU acceleration and use pitot-static differential pressure to obtain an independent airspeed measurement.</li>
+        <li>Develop sensor fusion to correct forward air-relative velocity drift, investigating complementary and Kalman filters.</li>
+        <li>Investigate a custom 3D&#8209;printed pitot-static probe and pressure sensor integration.</li>
+      </ul>
+      <p class="quiet">Technical note: Pitot airspeed is relative to the surrounding air. Ground-relative velocity estimation additionally requires wind information or GNSS measurements.</p>
+    </article>
+
+    <article id="temperature-control">
+      <h3>Arduino AC Temperature Control System</h3>
+      <p class="quiet">Built and tested</p>
+      <ul>
+        <li>Developed an Arduino-based temperature controller with a DHT11 sensor, four-digit seven-segment display and push buttons.</li>
+        <li>Implemented a 74HC595 shift register; optimized display timing and troubleshot hardware and power failures.</li>
+        <li>Hand-soldered the circuit onto two prototype PCBs (perfboard): one for the display and its 74HC595, one for the Arduino Nano and sensor.</li>
+      </ul>
+      <div class="media">
+        <figure>
+          <a href="images/thermostat-running.jpg"><img src="images/thermostat-running.jpg" width="1152" height="1536" loading="lazy" alt="Green circuit board held in one hand, with four red digits lit, a row of resistors and a 74HC595 chip"></a>
+          <figcaption>Display board, running</figcaption>
+        </figure>
+        <figure>
+          <a href="images/thermostat-controller.jpg"><img src="images/thermostat-controller.jpg" width="1152" height="1536" loading="lazy" alt="Second green circuit board with an Arduino Nano and a blue DHT11 sensor, wired to the display board"></a>
+          <figcaption>Arduino Nano and DHT11 sensor</figcaption>
+        </figure>
+        <figure>
+          <a href="images/thermostat-display.webp"><img src="images/thermostat-display.webp" width="864" height="1536" loading="lazy" alt="The display board partly built: display, resistors and wires in place, chip socket still empty"></a>
+          <figcaption>Display board during assembly</figcaption>
+        </figure>
+        <figure>
+          <a href="images/thermostat-solder-side.webp"><img src="images/thermostat-solder-side.webp" width="864" height="1536" loading="lazy" alt="Back of the display board, showing the solder joints"></a>
+          <figcaption>Solder side of the display board</figcaption>
+        </figure>
+      </div>
+    </article>
+
+    <article>
+      <h3>Stepper Motor Rack-and-Pinion Mechanism</h3>
+      <p class="quiet">Built and tested</p>
+      <ul>
+        <li>Developed a motor-driven linear motion mechanism and calculated motor steps and linear displacement.</li>
+        <li>Implemented limit switches and travel restrictions; corrected inconsistent motion and overtravel.</li>
+      </ul>
+    </article>
+
+    <article>
+      <h3>RC Aircraft Automatic Roll Stabilization System</h3>
+      <p class="quiet">Prototype development</p>
+      <ul>
+        <li>Developed an IMU-based roll stabilization system with complementary filtering and automatic servo compensation.</li>
+        <li>Investigated control response, servo travel limitations and power supply stability.</li>
+      </ul>
+    </article>
+
+    <article>
+      <h3>Segway LQR Control System Simulation</h3>
+      <p class="quiet">Simulated</p>
+      <ul>
+        <li>Developed nonlinear dynamic equations and linearized the system around its equilibrium position.</li>
+        <li>Designed a state-space LQR controller and tuned weighting matrices using MATLAB and Simulink.</li>
+      </ul>
+    </article>
+
+    <h2>Mechanical engineering &amp; research</h2>
+
+    <article>
+      <h3>Custom Solder Fume Extractor</h3>
+      <p class="quiet">Built</p>
+      <ul>
+        <li>Designed and manufactured a fume extraction system with an activated carbon filter.</li>
+        <li>Optimized suction and internal airflow geometry to reduce bypass around the filter.</li>
+      </ul>
+    </article>
+
+    <article>
+      <h3>Isogeometric Phase-Field Fracture Mechanics Research</h3>
+      <p class="quiet">Ongoing university research</p>
+      <p>Described on the <a href="research.html">Research</a> page.</p>
+    </article>
+
+    <article>
+      <h3>Bicycle Kickstand and Clamp Mechanical Design</h3>
+      <p class="quiet">Completed</p>
+      <ul>
+        <li>Reverse-engineered an existing kickstand, measured components with calipers and designed individual components and a complete CAD assembly.</li>
+        <li>Integrated standardized fasteners and springs; performed static equilibrium and reaction force calculations.</li>
+      </ul>
+    </article>
+
+    <article>
+      <h3>Strain Gauge and Young's Modulus Experimental Analysis</h3>
+      <p class="quiet">Completed</p>
+      <ul>
+        <li>Conducted strain gauge-based experimental analysis and calculated Young's modulus from measurements.</li>
+        <li>Analyzed Wheatstone bridge circuits and strain gauge rosettes; applied measurement uncertainty propagation.</li>
+      </ul>
+    </article>
+  </main>
+</body>
+</html>

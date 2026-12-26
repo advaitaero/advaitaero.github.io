@@ -1,0 +1,315 @@
+/* The look of every page. Colors and the main sizes are set here at the top. */
+
+:root {
+  color-scheme: dark;
+  --background: #000;
+  --text: #e6e6e6;   /* white, softened so it doesn't glare */
+  --quiet: #9a9a9a;  /* dates, statuses and the tabs you aren't on */
+  --titles: clamp(18rem, 25vw, 22rem);  /* width of the left column on a wide screen */
+  --line: 42rem;     /* longest line of text, so it stays easy to read */
+}
+
+html {
+  background: var(--background);
+  color: var(--text);
+  font: 106.25%/1.7 system-ui, sans-serif;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  padding: 3rem clamp(1.25rem, 3.5vw, 4.5rem) 6rem;
+  overflow-wrap: break-word;
+}
+
+/* Site name and tabs */
+
+body > header {
+  margin-bottom: 4rem;
+}
+
+nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 clamp(0.6rem, 3.5vw, 1.25rem);  /* closer together on a phone, so all five tabs fit on one line */
+}
+
+body > header a {
+  color: var(--quiet);
+  text-decoration: none;
+}
+
+body > header a:hover,
+body > header .name,
+nav [aria-current] {
+  color: var(--text);
+}
+
+nav [aria-current] {
+  text-decoration: underline;
+}
+
+/* Text */
+
+a {
+  color: inherit;
+  text-decoration-color: var(--quiet);
+  text-underline-offset: 0.25em;
+}
+
+a:hover {
+  text-decoration-color: currentColor;
+}
+
+a:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 4px;
+}
+
+h1, h2, h3 {
+  margin: 0;
+  font-weight: 600;
+  line-height: 1.35;
+  text-wrap: balance;
+}
+
+h1 { font-size: 1.6rem; }
+h2 { font-size: 1.2rem; }
+h3 { font-size: 1rem; }
+
+p, ul, pre { margin: 0.75rem 0 0; }
+
+p, li {
+  max-width: var(--line);
+  text-wrap: pretty;  /* avoids a single word alone on the last line */
+}
+
+ul { padding-left: 1.1rem; }
+li { margin-top: 0.3rem; }
+li::marker { color: var(--quiet); }
+
+sub { line-height: 0; }
+
+pre { overflow-x: auto; font-size: 0.9rem; }
+
+.quiet {
+  color: var(--quiet);
+  font-size: 0.9rem;
+}
+
+.quiet a { color: var(--text); }
+
+/* A quiet line directly under a title, such as a status, a date or the contact links */
+:is(h1, h2, h3) + .quiet { margin-top: 0.15rem; }
+h1 + .quiet { margin-bottom: 1.75rem; }
+
+/* Blocks. Each <section> or <article> is a title, its text, and any pictures or videos. */
+
+section, article { margin-top: 3.5rem; }
+main > h1 + .rows { margin-top: 1.75rem; }  /* the list of blog posts */
+article + article { margin-top: 2.25rem; }
+section + section { margin-top: 2.5rem; }
+
+main > h2 { margin-top: 3.5rem; }  /* the heading over a group of projects */
+main > h2 + article { margin-top: 1.25rem; }
+
+main > :first-child { margin-top: 0; }
+
+article { scroll-margin-top: 2rem; }  /* space above a project opened from a link */
+
+.text h2 { margin-top: 2.5rem; }  /* headings inside a blog post */
+
+/* Pictures and videos stand side by side at one height and fill the width.
+   --shape is width divided by height. A picture is shown upright (3:4) unless its
+   <figure> says otherwise, for example <figure style="--shape: 1.5"> for a wide plot. */
+
+.media {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.25rem 1rem;
+  margin-top: 1.5rem;
+}
+
+.media figure {
+  --shape: 1.77;
+  flex: calc(var(--shape) * 10) 1 calc(var(--shape) * 12rem);
+  min-width: 0;
+  max-width: calc(var(--shape) * 36rem);
+  margin: 0;
+}
+
+.media figure:has(img) { --shape: 0.75; }
+
+.media img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: var(--shape);
+  object-fit: cover;
+  object-position: 50% 35%;
+}
+
+.screenshot img { filter: brightness(0.8); }  /* a white window glares on a black page; a click shows the original */
+
+.media video {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+figcaption {
+  margin-top: 0.35rem;
+  color: var(--quiet);
+  font-size: 0.9rem;
+}
+
+/* Short lists in two columns: course codes and titles, or dates and posts */
+
+.rows {
+  padding: 0;
+  list-style: none;
+}
+
+.rows li {
+  display: flex;
+  gap: 1.5rem;
+  margin-top: 0.5rem;
+}
+
+.rows li > :first-child {
+  flex: 0 0 6.5rem;
+  color: var(--quiet);
+}
+
+/* Intro page: who I am, the highlights, then the toolkit */
+
+.intro > * + * { margin-top: 3rem; }
+
+.highlights > .media { flex-wrap: nowrap; margin-top: 0; }  /* a row stays together, whatever the width */
+.highlights > .media + .media { margin-top: 1.25rem; }
+
+/* Equations are images set in LaTeX. They stand on one line, as in a book, and wrap on a phone. */
+
+.equations {
+  margin-top: 1rem;
+  font-size: 1.25em;
+  line-height: 1;
+  word-spacing: 1.75rem;  /* the space between two equations */
+}
+
+.equations img { margin: 0.3rem 0; }
+
+/* Viewer: a picture or video after a click, alone on the page, with an X at the top right (viewer.js) */
+
+.viewer {
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  padding: 0;
+  border: 0;
+  background: var(--background);
+  color: inherit;
+}
+
+.viewer[open] {
+  display: grid;
+  grid-template: auto minmax(0, 1fr) / minmax(0, 1fr);  /* the X has its own line, so it never covers the picture */
+}
+
+html:has(.viewer[open]) {  /* the page behind stays where it is */
+  overflow: hidden;
+  scrollbar-gutter: stable;
+}
+
+.viewer button {
+  justify-self: end;
+  width: 3.5rem;
+  padding: 1.1rem;
+  border: 0;
+  background: none;
+  color: inherit;
+  cursor: pointer;
+}
+
+.viewer button:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: -0.5rem;
+}
+
+.viewer svg {
+  display: block;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+}
+
+.viewer > div {
+  display: grid;
+  grid-template: minmax(0, 1fr) / minmax(0, 1fr);
+  padding: 0 1.1rem 1.1rem;
+  overflow: auto;
+}
+
+.viewer img { margin: auto; max-width: 100%; max-height: 100%; }
+.viewer .larger { cursor: zoom-in; }
+.viewer .full { max-width: none; max-height: none; cursor: zoom-out; }
+.viewer video { width: 100%; height: 100%; }
+
+/* Phone: upright pictures are always two in a row, and a video has its own */
+
+@media (max-width: 45rem) {
+  .media figure:has(img):not([style]) { flex-basis: calc(50% - 0.5rem); }
+  .highlights > .media { flex-wrap: wrap; }
+  .viewer > div { padding: 0; }
+}
+
+/* Wide screen: titles stand in the first column and their text beside them */
+
+@media (min-width: 60rem) {
+  body > header,
+  section,
+  article,
+  main > .rows li {
+    display: grid;
+    grid-template: auto 1fr / var(--titles) minmax(0, 1fr);
+    column-gap: 3rem;
+    align-items: baseline;
+  }
+
+  :is(section, article) > * { grid-column: 2; }
+  :is(section, article) > :is(h1, h2, h3),
+  :is(section, article) > :is(h1, h2, h3) + .quiet { grid-column: 1; margin-bottom: 0; }
+
+  /* the text starts level with its title, whether or not there is a quiet line between them */
+  :is(section, article) > :is(h1, h2, h3) + :not(.quiet) { margin-top: 0; }
+  :is(section, article) > :is(h1, h2, h3) + .quiet + * { grid-row: 1 / span 2; margin-top: 0; }
+
+  .media { grid-column: 1 / -1; }
+
+  /* Intro: the text on the left, the highlights on the right */
+  .intro {
+    display: grid;
+    grid-template: auto 1fr / var(--titles) minmax(0, 1fr);
+    column-gap: 3rem;
+  }
+
+  .intro > .highlights { grid-area: 1 / 2 / span 2; margin-top: 0.4rem; }
+}
+
+/* Wider still: the text itself goes in two columns, one point beside the other */
+
+@media (min-width: 75rem) {
+  article > ul,
+  section > .rows {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.75rem 3rem;
+  }
+
+  article > ul { padding: 0; list-style: none; }
+
+  article > ul > li,
+  section > .rows > li { margin-top: 0; }
+}

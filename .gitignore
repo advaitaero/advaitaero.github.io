@@ -1,0 +1,13 @@
+# Windows adds these next to files copied from a download
+*:Zone.Identifier
+
+# Pictures, videos and notes as they were handed over, before being prepared for the site
+/originals/
+
+# The blog, until it has its first post
+/blog.html
+/blog/
+
+# Notes and skills for Claude chats: they stay on this computer and aren't part of the site
+/CLAUDE.md
+/.claude/
